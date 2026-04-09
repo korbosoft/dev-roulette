@@ -12,7 +12,6 @@ static int roulette_open(struct inode *inode, struct file *file);
 static int roulette_release(struct inode *inode, struct file *file);
 static long roulette_ioctl(struct file *file, unsigned int cmd, unsigned long arg);
 static ssize_t roulette_read(struct file *file, char __user *buf, size_t count, loff_t *offset);
-// static ssize_t roulette_write(struct file *file, const char __user *buf, size_t count, loff_t *offset);
 
 static const struct file_operations roulette_fops = {
     .owner      = THIS_MODULE,
@@ -119,32 +118,6 @@ static ssize_t roulette_read(struct file *file, char __user *buf, size_t count, 
     *offset += len;
     return len;
 }
-
-// static ssize_t roulette_write(struct file *file, const char __user *buf, size_t count, loff_t *offset)
-// {
-//     size_t maxdatalen = 30, ncopied;
-//     uint8_t databuf[maxdatalen];
-//
-//     printk("Writing device: %d\n", MINOR(file->f_path.dentry->d_inode->i_rdev));
-//
-//     if (count < maxdatalen) {
-//         maxdatalen = count;
-//     }
-//
-//     ncopied = copy_from_user(databuf, buf, maxdatalen);
-//
-//     if (ncopied == 0) {
-//         printk("Copied %zd bytes from the user\n", maxdatalen);
-//     } else {
-//         printk("Could't copy %zd bytes from the user\n", ncopied);
-//     }
-//
-//     databuf[maxdatalen] = 0;
-//
-//     printk("Data from the user: %s\n", databuf);
-//
-//     return count;
-// }
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("Russian roulette at /dev/roulette. Please do not use this.");
