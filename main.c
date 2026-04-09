@@ -27,7 +27,6 @@ static struct class *roulette_class = NULL;
 static struct cdev roulette_data;
 static int dev_id = 0;
 static int bullets = 6;
-static int random = 0;
 
 static int roulette_uevent(const struct device *dev, struct kobj_uevent_env *env)
 {
@@ -75,7 +74,6 @@ static void __exit roulette_exit(void)
 static int roulette_open(struct inode *inode, struct file *file)
 {
     printk("ROULETTE: Device open\n");
-    random = (get_random_u32_inclusive(1, bullets) == 1);
     return 0;
 }
 
@@ -102,6 +100,7 @@ static ssize_t roulette_read(struct file *file, char __user *buf, size_t count, 
     msg = "Click... It was a blank.\n";
 
     if (get_random_u32_inclusive(1, bullets) == 1) {
+        pr_emerg("BANG\n");
         panic("ROULETTE: You lost the game.");
     }
 
