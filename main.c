@@ -101,7 +101,7 @@ static ssize_t roulette_read(struct file *file, char __user *buf, size_t count, 
 
     if (get_random_u32_inclusive(1, bullets) == 1) {
         pr_emerg("BANG\n");
-        panic("ROULETTE: You lost the game.");
+        panic("ROULETTE: User lost.");
     }
 
     bullets--;
